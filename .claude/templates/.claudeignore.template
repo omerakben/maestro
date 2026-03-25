@@ -1,0 +1,112 @@
+# .claudeignore
+
+Files and directories Claude should skip during file operations.
+
+---
+
+## Dependencies
+
+node_modules/
+__pycache__/
+.venv/
+venv/
+dist/
+build/
+.tox/
+.eggs/
+*.egg-info/
+
+## Build Artifacts
+
+.next/
+.nuxt/
+.cache/
+.parcel-cache/
+coverage/
+.coverage/
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.turbo/
+out/
+
+## Environment & Secrets
+
+.env
+.env.local
+.env.*.local
+.env.prod
+.env.staging
+.env.test
+secrets.json
+credentials.json
+
+## IDE & Editor
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+## Git & VCS
+
+.git/
+.gitignore
+.github/
+.gitattributes
+
+## OS Files
+
+.DS_Store
+.AppleDouble
+.LSOverride
+*.thumbs
+Thumbs.db
+desktop.ini
+
+## Temporary Files
+
+*.tmp
+*.temp
+*.bak
+*.log
+*.swp
+*~
+
+## Large Files (Customize threshold)
+
+# Video files
+*.mp4
+*.mkv
+*.mov
+*.avi
+
+# Audio files
+*.mp3
+*.wav
+*.flac
+
+# Images (keep small ones)
+*.psd
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+## Project-Specific
+
+# Add paths specific to your project:
+# docs/generated/   # Generated docs
+# dist/             # Build output
+# .turbo/           # Turbo cache

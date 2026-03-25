@@ -1,0 +1,54 @@
+# Codex Co-Worker Configuration
+
+# Codex is OpenAI's GPT-5.3. It works alongside Claude Opus 4.6 for parallel work.
+# One AI model can have blind spots; two models catch different classes of bugs.
+
+[codex]
+enabled = false  # Set to true when you have Codex CLI installed
+model = "gpt-5.3"
+base_url = ""    # OpenAI API endpoint
+
+[session_integration]
+# Codex roles in the three-phase session workflow
+plan_phase = true      # /session-start: Codex as pair planner
+implement_phase = true # /session-implement: Codex as pair implementer
+review_phase = true    # /session-end: Codex as pair reviewer
+
+[parallelization]
+# Run Codex tasks in parallel while Claude works on main task
+enabled = true
+max_concurrent_tasks = 2
+
+[background_tasks]
+# Codex handles these async while Claude focuses on main work
+research = true       # Background research on dependencies
+testing = true        # Auto-run tests while you implement
+documentation = true  # Draft docs while you code
+
+[quality_gates]
+# Codex performs independent review before PR merge
+code_review = true
+security_audit = true
+test_coverage_check = true
+
+[mcp_servers]
+# Enable Codex integrations (requires Codex MCP package)
+github = true
+web_search = true
+documentation = true
+
+[communication]
+# How Codex reports findings
+channel = "inline"  # inline | slack | discord | email
+notification_level = "warnings_and_higher"  # all | warnings | critical
+
+[model_policies]
+# Non-negotiable constraints
+claude_model = "claude-opus-4-6"  # Claude always uses Opus
+codex_model = "gpt-5.3"            # Codex is GPT-5.3
+never_use = ["claude-sonnet", "claude-haiku", "gpt-4"]  # NEVER use these
+
+[cost_tracking]
+enabled = true
+budget_per_session = 50  # USD
+alert_at_threshold = 0.8  # Alert at 80% of budget

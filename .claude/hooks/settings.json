@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "PreToolUse": {
+      "Write": {
+        "reminder": "Research before code: Have you verified the spec, reference code, and current library docs? See rules/07-research-before-code.md and rules/08-docs-first.md",
+        "enabled": true
+      },
+      "Edit": {
+        "reminder": "Code quality check: Is this function <20 lines? File <300 lines? No duplicate logic? See rules/02-clean-code.md and rules/03-dry.md",
+        "enabled": true
+      }
+    },
+    "PostToolUse": {
+      "Write": {
+        "reminder": "Did you update related documentation? Update .claude/memory/session-log.md with progress. See rules/06-documentation.md",
+        "enabled": true
+      },
+      "Edit": {
+        "reminder": "Security check: Is tenant/org scoping in place? No hardcoded secrets? See rules/01-security.md",
+        "enabled": true
+      }
+    },
+    "Stop": {
+      "reminder": "Session ending: Update .claude/memory/session-log.md with accomplishments, discoveries, and next steps",
+      "enabled": true
+    }
+  },
+  "autoMemoryDirectory": ".claude/memory",
+  "sessionTracking": {
+    "enabled": true,
+    "directory": ".claude/sessions",
+    "captureOnStop": true
+  },
+  "agents": {
+    "autoTrigger": false,
+    "defaultModel": "opus"
+  }
+}

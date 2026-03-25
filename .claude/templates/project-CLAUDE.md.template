@@ -1,0 +1,257 @@
+# Project-Specific CLAUDE.md
+
+Custom configuration for your specific project. Overrides global settings.
+
+---
+
+## Project Identity
+
+**Name:** [Your Project Name]
+**Repository:** [GitHub URL]
+**Team:** [Team members]
+**Timeline:** [Start Date] to [Target Completion]
+
+---
+
+## Architecture Overview
+
+**High-level system design:**
+
+```
+[Frontend]  →  [API Gateway]  →  [Backend Services]  →  [Database]
+[Client]    →  [LB/CDN]       →  [Auth, Chat, API]   →  [PostgreSQL]
+                               →  [Cache Layer]        →  [Redis]
+                               →  [Queue]              →  [QStash]
+```
+
+**Key services:**
+- Service 1: Responsibility
+- Service 2: Responsibility
+- ...
+
+---
+
+## Domain Boundaries
+
+Define how your architecture is split (monolith, microservices, modular monolith):
+
+| Domain | Responsibility | Owner | Path |
+|--------|----------------|-------|------|
+| API | REST/GraphQL endpoints | Team A | `src/api/` |
+| Auth | Authentication & RBAC | Team B | `src/auth/` |
+| Database | Data access layer | Team C | `src/db/` |
+
+---
+
+## Rules Customization
+
+Which rules apply to YOUR project?
+
+| Rule | Customized For | Changes |
+|------|----------------|---------|
+| 01-Security | [Your domain] | Added: [compliance framework] |
+| 02-Clean-Code | [Your language] | Changed: 25-line functions (async) |
+| 03-DRY | [Your patterns] | Added: Config DRY checks |
+| ... | ... | ... |
+
+---
+
+## Technology Stack
+
+| Layer | Technology | Version | Why This Choice |
+|-------|-----------|---------|-----------------|
+| Runtime | Node.js | 22 | ES modules, native support |
+| Frontend | React | 19 | Server components native |
+| Backend | Next.js | 16 | Full-stack, built for React |
+| Database | PostgreSQL | 16 | ACID, JSONB, vectors |
+| Cache | Redis | 7 | Session, rate limit caching |
+| Queue | QStash | Latest | Serverless job queue |
+| ORM | Drizzle | 0.38.x | Type-safe, zero-runtime |
+| Validation | Zod | 4.x | TypeScript-first |
+| Testing | Vitest | Latest | Vite-native, fast |
+| E2E Testing | Playwright | Latest | Full browser automation |
+
+---
+
+## Team Structure
+
+| Role | Person | Responsibilities | Contact |
+|------|--------|------------------|---------|
+| Tech Lead | [Name] | Architecture, decisions, mentoring | [Email/Slack] |
+| Backend Lead | [Name] | Backend implementation, DB | [Email/Slack] |
+| Frontend Lead | [Name] | Frontend, UX, design system | [Email/Slack] |
+| DevOps/SRE | [Name] | Deployment, infrastructure, monitoring | [Email/Slack] |
+
+---
+
+## Development Environment Setup
+
+```bash
+# Clone and setup
+git clone [repository]
+cd [project]
+npm install
+
+# Environment variables
+cp .env.example .env.local
+# Edit .env.local with your values
+
+# Database setup
+npm run db:generate
+npm run db:migrate
+
+# Start development
+npm run dev
+# Open http://localhost:3000
+```
+
+---
+
+## Deployment Targets
+
+| Environment | URL | Owner | Purpose |
+|-------------|-----|-------|---------|
+| Local | localhost:3000 | Everyone | Development |
+| Staging | staging.example.com | Team | Pre-production testing |
+| Production | example.com | DevOps | Live users |
+
+---
+
+## CI/CD Pipeline
+
+```
+Git push → Tests → Lint → Type Check → Build → Deploy to Staging
+                                      ↓
+                            (Manual approval)
+                                      ↓
+                        Deploy to Production
+```
+
+**Branch Strategy:**
+- `main` → Production (protected)
+- `staging` → Staging environment (protected)
+- `develop` → Development (all feature work)
+- Feature branches → From `develop`
+
+---
+
+## Key Decisions & ADRs
+
+| # | Title | Status | Context |
+|---|-------|--------|---------|
+| 001 | Use Next.js monolith | Accepted | Deployment simplicity |
+| 002 | PostgreSQL for primary DB | Accepted | ACID, relationships |
+| 003 | Redis for sessions | Accepted | Sub-ms performance |
+| ... | ... | ... | ... |
+
+**Location:** `docs/adr/ADR-NNN-title.md`
+
+---
+
+## Performance Targets
+
+| Metric | Target | Current | Owner |
+|--------|--------|---------|-------|
+| Page load (p95) | < 1s | [Measure] | Frontend |
+| API response (p95) | < 200ms | [Measure] | Backend |
+| Database query (p95) | < 50ms | [Measure] | DBA |
+| Build time | < 30s | [Measure] | DevOps |
+| Test suite | < 2m | [Measure] | QA |
+
+---
+
+## Security & Compliance
+
+**Compliance frameworks:** [GDPR, FERPA, HIPAA, SOC2, PCI-DSS, etc.]
+
+**Security practices:**
+- [ ] TLS everywhere
+- [ ] Rate limiting
+- [ ] Input validation
+- [ ] OWASP Top 10 covered
+- [ ] Secrets management
+- [ ] Security audits scheduled
+- [ ] Incident response plan
+
+**Contact for security issues:** [security-lead]
+
+---
+
+## Monitoring & Observability
+
+| Tool | Purpose | Owner |
+|------|---------|-------|
+| [Error tracking] | Sentry | [Person] |
+| [Logging] | DataDog/Elastic | [Person] |
+| [Metrics] | Prometheus/DataDog | [Person] |
+| [Uptime] | Healthchecks.io | [Person] |
+| [APM] | New Relic | [Person] |
+
+**Alerts go to:** [Slack channel]
+**On-call schedule:** [Link]
+
+---
+
+## Documentation
+
+| Document | Location | Owner |
+|----------|----------|-------|
+| Architecture | `docs/ARCHITECTURE.md` | Tech Lead |
+| API Reference | `docs/API.md` | Backend Lead |
+| Database Schema | `docs/DATABASE.md` | DBA |
+| Deployment | `docs/DEPLOYMENT.md` | DevOps |
+| Contributing | `CONTRIBUTING.md` | Tech Lead |
+
+---
+
+## Known Limitations & Gotchas
+
+| Issue | Workaround | Tracked In |
+|-------|-----------|-----------|
+| [Issue 1] | Do X instead of Y | `.claude/memory/lessons-learned.md` |
+| [Issue 2] | ... | ... |
+
+---
+
+## Resources
+
+**Team Hub:** [Slack channel or link]
+**Issue Tracker:** [GitHub Issues, Linear, Jira, etc.]
+**Wiki/Docs:** [Notion, Confluence, etc.]
+**Meeting Notes:** [Where you store them]
+**Runbooks:** `docs/runbooks/`
+
+---
+
+## Handoff Checklist
+
+When handing off to a new developer:
+
+- [ ] Share `.claude/memory/project-context.md`
+- [ ] Share `.claude/memory/lessons-learned.md`
+- [ ] Review recent sessions in `.claude/memory/session-log.md`
+- [ ] Point to relevant ADRs
+- [ ] Explain current blockers
+- [ ] Do pair programming session (if possible)
+- [ ] Leave emergency contact info
+
+---
+
+## Last Updated
+
+- **Date:** YYYY-MM-DD
+- **By:** [Name]
+- **Version:** 1.0
+
+---
+
+## Quick Links
+
+- Repository: [URL]
+- CI/CD: [URL]
+- Staging: [URL]
+- Production: [URL]
+- Architecture docs: [URL]
+- Team Slack: [Channel]
+- Issue tracker: [URL]
+- Runbooks: [URL]

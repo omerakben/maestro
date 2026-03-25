@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  MAESTRO — Autonomous Orchestrator (launchd)
+  ============================================
+  Auto-starts the orchestrator on login.
+
+  Install:
+    cp com.maestro.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.maestro.plist
+
+  Uninstall:
+    launchctl unload ~/Library/LaunchAgents/com.maestro.plist
+    rm ~/Library/LaunchAgents/com.maestro.plist
+
+  Check status:
+    launchctl list | grep maestro
+
+  Environment variables:
+    - MAESTRO_PROJECT_DIR: Path to your project
+    - MAESTRO_IMESSAGE_TO: Notification recipient
+    - MAESTRO_PROJECT_NAME: Project display name
+    - MAESTRO_SESSION_NAME: tmux session name
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.maestro.orchestrator</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>MAESTRO_PROJECT_DIR_PLACEHOLDER/.claude/orchestrator/orchestrator.sh</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>MAESTRO_PROJECT_DIR_PLACEHOLDER</string>
+
+  <key>RunAtLoad</key>
+  <true/>
+
+  <key>KeepAlive</key>
+  <dict>
+    <!-- Only restart if it exits abnormally (non-zero) -->
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+
+  <!-- Throttle restarts: wait 30s between restart attempts -->
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/usr/local/bin:/opt/homebrew/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key>
+    <string>$HOME</string>
+
+    <!-- MAESTRO Configuration -->
+    <key>MAESTRO_PROJECT_DIR</key>
+    <string>MAESTRO_PROJECT_DIR_PLACEHOLDER</string>
+
+    <!-- Optional: Set notification recipient -->
+    <!-- <key>MAESTRO_IMESSAGE_TO</key> -->
+    <!-- <string>MAESTRO_IMESSAGE_PLACEHOLDER</string> -->
+
+    <!-- Optional: Set project display name -->
+    <!-- <key>MAESTRO_PROJECT_NAME</key> -->
+    <!-- <string>MyProject</string> -->
+
+    <!-- Optional: Set tmux session name -->
+    <!-- <key>MAESTRO_SESSION_NAME</key> -->
+    <!-- <string>maestro-orchestrator</string> -->
+
+    <!-- If using API key instead of Max subscription: -->
+    <!-- <key>ANTHROPIC_API_KEY</key> -->
+    <!-- <string>sk-ant-...</string> -->
+  </dict>
+
+  <key>StandardOutPath</key>
+  <string>MAESTRO_PROJECT_DIR_PLACEHOLDER/.claude/orchestrator/logs/launchd-stdout.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>MAESTRO_PROJECT_DIR_PLACEHOLDER/.claude/orchestrator/logs/launchd-stderr.log</string>
+</dict>
+</plist>

@@ -1,0 +1,183 @@
+# CLAUDE.md
+
+Global Claude Code configuration. Customize for your project.
+
+---
+
+## Model & Effort
+
+```
+Model: Opus 4.6 (pinned)
+Effort: High (always think deeply)
+Version: Latest
+Updated: YYYY-MM-DD
+```
+
+---
+
+## Developer Profile
+
+- **Name**: Your Name
+- **Role**: Your Role
+- **Background**: Your experience
+- **Location**: Where you work
+- **Active Projects**: What you're building
+
+---
+
+## Tech Stack
+
+**Frontend**: [List your frontend tech]
+**Backend**: [List your backend tech]
+**Data**: [List your databases, caches]
+**AI/ML**: [Claude API, OpenAI, etc.]
+**Testing**: [Your test frameworks]
+**DevOps**: [Your deployment platforms]
+
+---
+
+## Coding Standards
+
+1. **Clarity over cleverness** — readable code always wins
+2. **DRY at 3x** — abstract when patterns emerge three times
+3. **Test critical paths** — coverage where it matters
+4. **Handle errors gracefully** — never silent failures
+5. **Security first** — never commit secrets, use .env files
+
+### TypeScript/Next.js
+
+- `const` > `let`, async/await, ES modules
+- Strict mode enabled
+- 2-space indentation
+- Import path aliases: `@/*`
+
+### Python
+
+- PEP 8 style
+- Type hints everywhere
+- f-strings for formatting
+- Pathlib for file paths
+
+### React/Next.js
+
+- Functional components only
+- Server Components by default
+- Extract JSX property access to variables
+- Never hard-code colors (use design tokens)
+
+---
+
+## Workflow Rules
+
+### Git
+
+1. Check status: `git status && git branch`
+2. Feature branches: `feature/`, `fix/`, `refactor/`, `test/`
+3. Conventional commits: `type(scope): description`
+4. Never work on main
+
+### Development Process
+
+1. **Understand** → Read requirements
+2. **Plan** → Research and verify
+3. **Execute** → Implement with testing
+4. **Validate** → Tests, lint, type-check
+5. **Review** → Self-review before commit
+
+### Tool Priority
+
+1. Parallel operations — batch when possible
+2. Read before Edit — understand context first
+3. MultiEdit > Edit — for multiple file changes
+4. Task agent — for complex multi-step operations
+
+---
+
+## Context Management
+
+Run `/context` regularly for optimization tips.
+
+Auto-memory stored in `.claude/memory/`.
+
+### Key Files
+
+- `.claude/rules/` — Project engineering standards
+- `.claude/agents/` — Specialized code review agents
+- `.claude/memory/project-context.md` — Project overview
+- `.claude/memory/session-log.md` — Recent progress
+- `.claude/memory/progress-tracker.md` — Feature status
+- `.claude/memory/lessons-learned.md` — Known gotchas
+
+---
+
+## MCP Servers
+
+| Server | Use Case |
+|--------|----------|
+| `codex` | Code generation, research |
+| `context7` | Up-to-date library docs |
+| `memory` | Session persistence |
+| `github` | Issues, PRs |
+| `desktop-commander` | File ops, processes |
+
+---
+
+## Quality Gates
+
+**Before Commit**:
+- Tests pass
+- Lint clean
+- Types check
+- No secrets
+- Changes reviewed
+
+**Before PR**:
+- Branch current with main
+- CI passes
+- PR description complete
+- Tests added
+
+---
+
+## Security Practices
+
+**Never**: Hardcode secrets, commit .env files, log sensitive data, trust unvalidated input
+**Always**: Use env vars, validate/sanitize inputs, rate limiting, follow OWASP
+
+---
+
+## Opus-First Philosophy
+
+**Always use Opus 4.6. No exceptions.**
+
+- Adaptive thinking is automatic
+- Effort: High by default
+- Context: Use full window efficiently
+
+---
+
+## Troubleshooting
+
+**Stuck?** Check `.claude/memory/lessons-learned.md` for gotchas
+
+**Need docs?** Run `/context7 <technology>` to fetch current library docs
+
+**Team questions?** See `project-context.md` for contacts
+
+---
+
+## Last Updated
+
+- **Date**: YYYY-MM-DD
+- **By**: [Name]
+- **Version**: 1.0
+
+---
+
+## Quick Links
+
+- Project repo: [GitHub link]
+- Architecture docs: [Link]
+- Team Slack: [Channel]
+- Issues tracker: [Link]
+- CI/CD pipeline: [Link]

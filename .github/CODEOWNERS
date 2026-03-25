@@ -1,0 +1,19 @@
+# CODEOWNERS
+
+# Customize this for your team structure
+
+# Default: project leads
+* @owner1 @owner2
+
+# By domain (customize for your architecture)
+src/api/ @backend-team
+src/components/ @frontend-team
+src/lib/ @platform-team
+tests/ @qa-team
+docs/ @tech-writer
+.github/ @devops-team
+
+# Sensitive files require multiple approvals
+.env.example @owner1 @owner2 @devops-team
+SECURITY.md @owner1
+src/auth/ @owner1 @security-lead
